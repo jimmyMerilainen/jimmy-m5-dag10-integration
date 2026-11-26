@@ -21,4 +21,37 @@ import type { Ratt, Vader, Rekommendation } from "./typer";
 
 export function rekommendera(vader: Vader, meny: Ratt[]): Rekommendation {
   // TODO
+  if (!vader) {
+    throw new Error("Väder saknas");
+  }
+
+  const { temperatur, kod } = vader;
+  let rubrik: string;
+  let ratter: Ratt[];
+
+  if (temperatur < 10) {
+    rubrik = "Kyligt ute: något varmt i koppen?";
+    ratter = meny.filter(
+      (ratt) => ratt.kategori === "dryck" && ratt.servering === "varm",
+    );
+  } else if (temperatur >= 20) {
+    rubrik = "Varmt ute: något kallt?";
+    ratter = meny.filter(
+      (ratt) => ratt.kategori === "dryck" && ratt.servering === "kall",
+    );
+  } else {
+    rubrik = "Skönt väder: ett bakverk till fikat?";
+    ratter = meny.filter((ratt) => ratt.kategori === "bakverk");
+  }
+
+  if (kod >= 51) {
+    rubrik += " Det är dåligt väder ute, så en varm lunch passar också.";
+    ratter.push(
+      ...meny.filter(
+        (ratt) => ratt.kategori === "lunch" && ratt.servering === "varm",
+      ),
+    );
+  }
+
+  return { rubrik, ratter };
 }
