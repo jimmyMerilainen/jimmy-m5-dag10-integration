@@ -15,3 +15,7 @@ Användaren väljer en stad.
 - rekommendera(vader, meny) -> {rubrik, ratter}.
 - Markera tätterna på menyn, visa rubriken.
 - Överlev att menyn ritas om (filter).
+
+### Steg 7
+
+Har testat och allt funkar som det ska.
